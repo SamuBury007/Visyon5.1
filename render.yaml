@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: visyon-extractor
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    # Piano free di Render: region Frankfurt (più vicina all'Italia)
+    region: frankfurt
+    plan: free
+    # Render imposta $PORT automaticamente; non serve specificarla qui
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    # Health-check: Render verifica che il servizio risponda su /
+    healthCheckPath: /
+    # Auto-deploy ad ogni push sul branch principale
+    autoDeploy: true
